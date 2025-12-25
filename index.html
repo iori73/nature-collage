@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Discoveries Collage</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-color: #ffffff;
+            --gap: 12px;
+            --radius: 8px;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Main Poster Container */
+        .poster-container {
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        header {
+            margin-bottom: 24px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+            padding-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            color: #888;
+            font-weight: 400;
+        }
+
+        /* The Grid System */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 250px; /* Base height for rows */
+            gap: var(--gap);
+        }
+
+        /* Individual Items */
+        .grid-item {
+            position: relative;
+            background-color: #1a1a1a;
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .grid-item:hover {
+            z-index: 10;
+            transform: scale(1.01);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .grid-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Specific Layout Assignments (The "Artistic" Part) */
+
+        /* 1. Red Leaf with Yellow Veins (Strong Diagonal) */
+        /* Make this a Hero image, top left */
+        .item-hero-red {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        /* 2. Tall White Flower Spike */
+        /* Perfect for a vertical slot */
+        .item-tall-flower {
+            grid-column: span 1;
+            grid-row: span 2;
+        }
+
+        /* 3. The Tree (Landscape/Complex) */
+        /* Good anchor for the bottom right */
+        .item-tree {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        /* 4. Glowing Hand/Root Veins */
+        /* Wide aspect to show flow */
+        .item-glowing-veins {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        /* 5. Standard Cells (1x1) for Macros */
+        .item-standard {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        /* Overlay Text for "Science" feel */
+        .overlay {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 2px 6px;
+            border-radius: 4px;
+            pointer-events: none;
+            font-family: monospace;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(3, 1fr);
+                grid-auto-rows: 200px;
+            }
+            .item-hero-red { grid-column: span 2; grid-row: span 2; }
+            .item-tall-flower { grid-column: span 1; grid-row: span 2; }
+        }
+
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .item-hero-red { grid-column: span 2; grid-row: span 2; }
+            .item-tall-flower { grid-column: span 1; grid-row: span 2; }
+            .item-tree { grid-column: span 2; }
+            .item-glowing-veins { grid-column: span 2; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster-container">
+        <header>
+            <h1>Hidden Systems <span style="color:#888">|</span> Plants</h1>
+            <span class="subtitle">SLICE EARTH DOCUMENTARY SERIES</span>
+        </header>
+
+        <div class="bento-grid">
+            <!-- ROW 1 & 2 -->
+            
+            <!-- 1. The Red Leaf (Hero) - Top Left 2x2 -->
+            <!-- Strong diagonal, warm colors, sets the theme -->
+            <div class="grid-item item-hero-red">
+                <img src="images/03_red_leaf.png" alt="Red leaf structure">
+                <div class="overlay">FOLIAGE VASCULATURE</div>
+            </div>
+
+            <!-- 2. Grass Seedlings - Top Middle 1x1 -->
+            <!-- Vertical lines, bright green/yellow, contrast to red -->
+            <div class="grid-item item-standard">
+                <img src="images/07_grass.png" alt="Grass seedlings">
+                <div class="overlay">GERMINATION</div>
+            </div>
+
+            <!-- 3. Tall White Flower - Right Vertical 1x2 -->
+            <!-- Vertical anchor, elegance, black background -->
+            <div class="grid-item item-tall-flower">
+                <img src="images/02_tall_white_flower.png" alt="Tall white flower spike">
+                <div class="overlay">INFLORESCENCE</div>
+            </div>
+
+            <!-- 4. Green Flower Center - Middle Right 1x1 (Fills gap below Grass) -->
+            <!-- Moved here to disperse green elements. Symmetry contrasts with Grass lines. -->
+            <div class="grid-item item-standard">
+                <img src="images/01_green_center.png" alt="Green flower center">
+                <div class="overlay">SYMMETRY</div>
+            </div>
+
+            <!-- ROW 3 -->
+
+            <!-- 5. Ancient Tree - Middle Left 2x1 -->
+            <!-- Blue sky/Natural light acts as a visual breaker -->
+            <div class="grid-item item-tree">
+                <img src="images/08_tree.png" alt="Ancient bristlecone pine">
+                <div class="overlay">RESILIENCE</div>
+            </div>
+
+            <!-- 6. Bee on Yellow Flower - Middle Right 1x1 -->
+            <!-- Yellow accent moved here to balance color across the grid -->
+            <div class="grid-item item-standard">
+                <img src="images/05_bee.png" alt="Bee pollination">
+                <div class="overlay">POLLINATION</div>
+            </div>
+
+            <!-- 7. Leaf Texture - Far Right 1x1 -->
+            <!-- Bright green detail moved away from similar Leaf Veins -->
+            <div class="grid-item item-standard">
+                <img src="images/09_leaf_texture.png" alt="Leaf cell texture">
+                <div class="overlay">CHLOROPHYLL</div>
+            </div>
+
+            <!-- ROW 4 -->
+
+            <!-- 8. Pink Flower - Bottom Left 1x1 -->
+            <!-- High contrast pink anchor for the bottom left corner. -->
+            <div class="grid-item item-standard">
+                <img src="images/06_pink_macro.png" alt="Pink flower details">
+                <div class="overlay">REPRODUCTION</div>
+            </div>
+
+            <!-- 9. Leaf Veins - Bottom Middle 1x1 -->
+            <!-- Darker green, linear pattern. Now separated from Leaf Texture. -->
+            <div class="grid-item item-standard">
+                <img src="images/10_leaf_veins.png" alt="Leaf vein closeup">
+                <div class="overlay">NETWORK</div>
+            </div>
+
+            <!-- 10. Glowing Veins/Hand - Bottom Right 2x1 -->
+            <!-- Hand shape flows left-to-right, concluding the grid. -->
+            <div class="grid-item item-glowing-veins">
+                <img src="images/04_glowing_veins.png" alt="Glowing veins resembling a hand">
+                <div class="overlay">INTERNAL TRANSPORT</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
